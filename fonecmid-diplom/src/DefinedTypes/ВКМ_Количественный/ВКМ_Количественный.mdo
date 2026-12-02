@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DefinedType xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="347e8f6e-a02b-4291-a9eb-5234a6b1aee3">
+  <producedTypes>
+    <containerType typeId="c20fc739-e43b-4feb-87e8-3a5bf17d6bcd" valueTypeId="c1ffa195-a31c-4b0e-b830-510c97cba2b5"/>
+  </producedTypes>
+  <name>ВКМ_Количественный</name>
+  <synonym>
+    <key>ru</key>
+    <value>Количественный</value>
+  </synonym>
+  <type>
+    <types>Number</types>
+    <numberQualifiers>
+      <precision>10</precision>
+    </numberQualifiers>
+  </type>
+</mdclass:DefinedType>
