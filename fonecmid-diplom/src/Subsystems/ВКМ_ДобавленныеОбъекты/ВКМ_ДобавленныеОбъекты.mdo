@@ -12,4 +12,5 @@
   <content>Enum.ВКМ_КатегорииСотрудников</content>
   <content>Catalog.ВКМ_Сотрудники</content>
   <content>Document.ВКМ_ОбслуживаниеКлиента</content>
+  <content>AccumulationRegister.ВКМ_ВыполненныеКлиентуРаботы</content>
 </mdclass:Subsystem>
