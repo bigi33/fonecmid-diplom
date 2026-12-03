@@ -126,6 +126,10 @@
       <dataPath xsi:type="form:DataPath">
         <segments>Объект.Клиент</segments>
       </dataPath>
+      <handlers>
+        <event>OnChange</event>
+        <name>КлиентПриИзменении</name>
+      </handlers>
       <extendedTooltip>
         <name>КлиентРасширеннаяПодсказка</name>
         <id>9</id>
@@ -771,6 +775,10 @@
     <horizontalAlign>Left</horizontalAlign>
     <autoFill>true</autoFill>
   </autoCommandBar>
+  <handlers>
+    <event>OnCreateAtServer</event>
+    <name>ПриСозданииНаСервере</name>
+  </handlers>
   <saveWindowSettings>true</saveWindowSettings>
   <autoTitle>true</autoTitle>
   <autoUrl>true</autoUrl>
