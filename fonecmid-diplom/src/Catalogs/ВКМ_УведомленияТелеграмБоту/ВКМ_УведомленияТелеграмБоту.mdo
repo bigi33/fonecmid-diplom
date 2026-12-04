@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="220f237a-4d59-4862-8dee-30e83c87d3aa">
+  <producedTypes>
+    <objectType typeId="ead6324b-1f4f-4789-b78c-844318c973ff" valueTypeId="94bba885-fe6a-4d81-b455-9f50eb6b0e2c"/>
+    <refType typeId="fec28d3a-fadc-42d9-a936-a02bb8bd4514" valueTypeId="e4e625b5-b9fc-44e0-a1e3-ed33c7b12caf"/>
+    <selectionType typeId="1962cbd6-7e7d-4269-b6d6-98835677a6a3" valueTypeId="57826b63-ec5f-4bb4-8d1c-ac10acd9f728"/>
+    <listType typeId="256d87c8-bcba-4a25-a66b-e8afe161cca6" valueTypeId="483fbfc1-9ddc-4506-a61b-153de7254a3e"/>
+    <managerType typeId="25cbd816-6ae0-452e-8de1-ae35df8ccc8e" valueTypeId="72790d18-0177-4872-9335-3e455ebe1582"/>
+  </producedTypes>
+  <name>ВКМ_УведомленияТелеграмБоту</name>
+  <synonym>
+    <key>ru</key>
+    <value>Уведомления телеграм боту</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.ВКМ_УведомленияТелеграмБоту.StandardAttribute.Code</inputByString>
+  <inputByString>Catalog.ВКМ_УведомленияТелеграмБоту.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <defaultObjectForm>Catalog.ВКМ_УведомленияТелеграмБоту.Form.ФормаЭлемента</defaultObjectForm>
+  <attributes uuid="e282c356-0108-4432-9aac-c804f68fd497">
+    <name>ТекстСообщения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Текст сообщения</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:StringValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <forms uuid="b2eed1b1-5e68-4394-acf6-4e36a2ede426">
+    <name>ФормаЭлемента</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма элемента</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+</mdclass:Catalog>
