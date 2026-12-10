@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="887f7805-bffe-48f1-9a0a-274fc87daca2">
+  <producedTypes>
+    <objectType typeId="fbb01d35-ca4a-482c-b2ed-06c20ff29361" valueTypeId="c99fbde7-b506-48bd-9308-ee4d070876ca"/>
+    <managerType typeId="52e58f9e-6bd0-43a5-ae9a-4d8da3bdd8c2" valueTypeId="1b530ac5-8298-49c9-9e1a-b01dc18d57a6"/>
+  </producedTypes>
+  <name>ВКМ_ЗаполнениеТестовымиДанными</name>
+  <synonym>
+    <key>ru</key>
+    <value>Заполнение тестовыми данными</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.ВКМ_ЗаполнениеТестовымиДанными.Form.Форма</defaultForm>
+  <forms uuid="87b9d433-55c9-4923-a744-45bc37ead4a1">
+    <name>Форма</name>
+    <synonym>
+      <key>ru</key>
+      <value>Заполнение тестовыми данными</value>
+    </synonym>
+  </forms>
+</mdclass:DataProcessor>
