@@ -36,6 +36,10 @@
       <autoMaxHeight>true</autoMaxHeight>
       <wrap>true</wrap>
       <extendedEditMultipleValues>true</extendedEditMultipleValues>
+      <format>
+        <key>ru</key>
+        <value>ДФ='ММММ гггг'</value>
+      </format>
       <chooseType>true</chooseType>
       <typeDomainEnabled>true</typeDomainEnabled>
       <textEdit>true</textEdit>
@@ -115,19 +119,15 @@
         <id>21</id>
         <autoFill>true</autoFill>
       </contextMenu>
-      <type>InputField</type>
+      <type>LabelField</type>
       <editMode>EnterOnInput</editMode>
       <showInHeader>true</showInHeader>
       <headerHorizontalAlign>Left</headerHorizontalAlign>
       <showInFooter>true</showInFooter>
-      <extInfo xsi:type="form:InputFieldExtInfo">
+      <extInfo xsi:type="form:LabelFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
-        <wrap>true</wrap>
-        <extendedEditMultipleValues>true</extendedEditMultipleValues>
-        <chooseType>true</chooseType>
-        <typeDomainEnabled>true</typeDomainEnabled>
-        <textEdit>true</textEdit>
+        <hyperlink>true</hyperlink>
       </extInfo>
     </items>
     <items xsi:type="form:FormField">
@@ -141,6 +141,10 @@
       <dataPath xsi:type="form:DataPath">
         <segments>Объект.Договоры.Реализация</segments>
       </dataPath>
+      <handlers>
+        <event>Click</event>
+        <name>ДоговорыРеализацияНажатие</name>
+      </handlers>
       <extendedTooltip>
         <name>ДоговорыРеализацияРасширеннаяПодсказка</name>
         <id>25</id>
@@ -156,19 +160,15 @@
         <id>24</id>
         <autoFill>true</autoFill>
       </contextMenu>
-      <type>InputField</type>
+      <type>LabelField</type>
       <editMode>EnterOnInput</editMode>
       <showInHeader>true</showInHeader>
       <headerHorizontalAlign>Left</headerHorizontalAlign>
       <showInFooter>true</showInFooter>
-      <extInfo xsi:type="form:InputFieldExtInfo">
+      <extInfo xsi:type="form:LabelFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
-        <wrap>true</wrap>
-        <extendedEditMultipleValues>true</extendedEditMultipleValues>
-        <chooseType>true</chooseType>
-        <typeDomainEnabled>true</typeDomainEnabled>
-        <textEdit>true</textEdit>
+        <hyperlink>true</hyperlink>
       </extInfo>
     </items>
     <items xsi:type="form:FormField">
@@ -215,6 +215,31 @@
     <autoCommandBar>
       <name>ДоговорыКоманднаяПанель</name>
       <id>6</id>
+      <items xsi:type="form:Button">
+        <name>КнопкаОткрытьРеализацию</name>
+        <id>33</id>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <extendedTooltip>
+          <name>ДоговорыВКМ_ОткрытьРеализациюРасширеннаяПодсказка</name>
+          <id>34</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <commandName>Form.Command.ВКМ_ОткрытьРеализацию</commandName>
+        <representation>Auto</representation>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <placementArea>UserCmds</placementArea>
+        <representationInContextMenu>Auto</representationInContextMenu>
+      </items>
       <horizontalAlign>Left</horizontalAlign>
       <autoFill>true</autoFill>
     </autoCommandBar>
@@ -394,6 +419,22 @@
     <action xsi:type="form:FormCommandHandlerContainer">
       <handler>
         <name>ВКМ_СоздатьАкты</name>
+      </handler>
+    </action>
+  </formCommands>
+  <formCommands>
+    <name>ВКМ_ОткрытьРеализацию</name>
+    <title>
+      <key>ru</key>
+      <value>Открыть акт</value>
+    </title>
+    <id>3</id>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ВКМ_ОткрытьРеализацию</name>
       </handler>
     </action>
   </formCommands>
