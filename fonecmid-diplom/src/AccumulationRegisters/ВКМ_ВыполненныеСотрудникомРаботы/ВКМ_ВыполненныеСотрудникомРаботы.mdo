@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:AccumulationRegister xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="06a353a4-2955-4669-bb3d-3c80b95d2b4b">
+  <producedTypes>
+    <selectionType typeId="a2e247bd-717f-468c-b02d-1d5a1c36b3f7" valueTypeId="601915df-4d40-479f-a7fb-6a595ab60007"/>
+    <listType typeId="543c88c4-7e30-43f4-9045-66a8d75770b0" valueTypeId="54503dc2-a2e7-45d1-a9bf-db0dc1cdbdf0"/>
+    <managerType typeId="14b07bfc-92c5-46ca-a26d-48617884cdae" valueTypeId="e2fa2662-1c6a-48a2-8a7a-336b3541440b"/>
+    <recordSetType typeId="3c1065aa-c1fc-496a-a6b6-b47ad1b88cef" valueTypeId="f6775189-f014-4cb9-8e40-a3dd2b918234"/>
+    <recordKeyType typeId="3ef2f424-a0e4-4e39-ad1a-f5fc3a61a0f5" valueTypeId="2161eb07-da21-4afc-877b-895e88f171dc"/>
+    <recordType typeId="cd69988e-5b88-4439-87b1-8dc8d45a0613" valueTypeId="9172df5c-9687-44c8-ac7f-60595781b055"/>
+  </producedTypes>
+  <name>ВКМ_ВыполненныеСотрудникомРаботы</name>
+  <synonym>
+    <key>ru</key>
+    <value>Выполненные сотрудником работы (ВКМ)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <enableTotalsSplitting>true</enableTotalsSplitting>
+</mdclass:AccumulationRegister>

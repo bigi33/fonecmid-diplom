@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CalculationRegister xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e4921297-1dc5-4a82-9190-022eca204f61">
+  <producedTypes>
+    <selectionType typeId="eaf4da8b-295c-4c81-b865-d05459954f17" valueTypeId="986bf56e-9ec2-4b82-b180-ac1d91ccee1b"/>
+    <listType typeId="82bb8b36-2789-470d-957a-77b599e08941" valueTypeId="b1637aa7-53f2-4738-b01e-c27b10133e9e"/>
+    <managerType typeId="0ede8e89-4818-4667-a3e4-bdcc89ce8807" valueTypeId="a0302505-9b60-43cb-95b9-4dba96b3ba9b"/>
+    <recordSetType typeId="40cbe371-b446-4aaf-8978-6541a12fd220" valueTypeId="bdd0b87c-c26e-4aa7-b921-27cf9730d31f"/>
+    <recordKeyType typeId="571a9bfa-e612-40bc-89f4-099788bcffe0" valueTypeId="5ab5b0ec-d92c-4e40-816d-91a04bad31ec"/>
+    <recordType typeId="16cf4ec4-b98c-436c-a526-179280cfb0de" valueTypeId="32c658f6-3a1d-4500-9363-c66b17e643d5"/>
+    <recalcsType typeId="8ab4122d-e315-4d98-bde7-4645dd15f4aa" valueTypeId="22bacea6-dd06-4693-b27b-4f9a1290f40d"/>
+  </producedTypes>
+  <name>ВКМ_Удержания</name>
+  <synonym>
+    <key>ru</key>
+    <value>Удержания (регистр, ВКМ)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <periodicity>Month</periodicity>
+  <chartOfCalculationTypes>ChartOfCalculationTypes.ВКМ_Удержания</chartOfCalculationTypes>
+  <dataLockControlMode>Managed</dataLockControlMode>
+</mdclass:CalculationRegister>
