@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сотрудник</dataPath>
+			<field>Сотрудник</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДнейПоПлану</dataPath>
+			<field>ДнейПоПлану</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДнейФактически</dataPath>
+			<field>ДнейФактически</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дней фактически</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ЕСТЬNULL(План.Сотрудник, Факт.Сотрудник) КАК Сотрудник,
+	ЕСТЬNULL(План.ДнейПоПлану, 0) КАК ДнейПоПлану,
+	ЕСТЬNULL(Факт.ДнейФактически, 0) КАК ДнейФактически
+ИЗ
+	(ВЫБРАТЬ
+		ГрафикОтпусков.Сотрудник КАК Сотрудник,
+		СУММА(ГрафикОтпусков.КоличествоДней) КАК ДнейПоПлану
+	ИЗ
+		РегистрСведений.ВКМ_ГрафикОтпусков КАК ГрафикОтпусков
+	ГДЕ
+		ГрафикОтпусков.Год = &amp;Год
+	СГРУППИРОВАТЬ ПО
+		ГрафикОтпусков.Сотрудник) КАК План
+	ПОЛНОЕ СОЕДИНЕНИЕ
+	(ВЫБРАТЬ
+		ОсновныеНачисления.Сотрудник КАК Сотрудник,
+		СУММА(РАЗНОСТЬДАТ(ОсновныеНачисления.ВКМ_ПериодОтпускаНачало, ОсновныеНачисления.ВКМ_ПериодОтпускаКонец, ДЕНЬ) + 1) КАК ДнейФактически
+	ИЗ
+		РегистрРасчета.ВКМ_ОсновныеНачисления КАК ОсновныеНачисления
+	ГДЕ
+		ОсновныеНачисления.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.ВКМ_ОсновныеНачисления.Отпускные)
+		И ГОД(ОсновныеНачисления.ВКМ_ПериодОтпускаНачало) = &amp;Год
+	СГРУППИРОВАТЬ ПО
+		ОсновныеНачисления.Сотрудник) КАК Факт
+	ПО
+		План.Сотрудник = Факт.Сотрудник</query>
+	</dataSet>
+	<totalField>
+		<dataPath>ДнейПоПлану</dataPath>
+		<expression>Сумма(ДнейПоПлану)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ДнейФактически</dataPath>
+		<expression>Сумма(ДнейФактически)</expression>
+	</totalField>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="xs:string">Период</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+		</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Год</name>
+		<title xsi:type="xs:string">Год</title>
+		<valueType>
+			<v8:Type>xs:decimal</v8:Type>
+			<v8:NumberQualifiers>
+				<v8:Digits>4</v8:Digits>
+				<v8:FractionDigits>0</v8:FractionDigits>
+				<v8:AllowedSign>Any</v8:AllowedSign>
+			</v8:NumberQualifiers>
+		</valueType>
+		<value xsi:type="xs:decimal">0</value>
+		<useRestriction>false</useRestriction>
+		<expression>ГОД(&amp;Период.ДатаНачала)</expression>
+	</parameter>
+	<defaultSettings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+		<dcsset:selection>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>Сотрудник</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>ДнейПоПлану</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>ДнейФактически</dcsset:field>
+			</dcsset:item>
+		</dcsset:selection>
+		<dcsset:item xsi:type="dcsset:StructureItemGroup">
+			<dcsset:groupItems>
+				<dcsset:item xsi:type="dcsset:GroupItemField">
+					<dcsset:field>Сотрудник</dcsset:field>
+					<dcsset:groupType>Items</dcsset:groupType>
+					<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+				</dcsset:item>
+			</dcsset:groupItems>
+		</dcsset:item>
+	</defaultSettings>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Расход запланированных отпусков</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Сотрудник</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДнейПоПлану</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДнейФактически</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Сотрудник</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+					</dcsset:item>
+				</dcsset:groupItems>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

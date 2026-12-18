@@ -35,6 +35,34 @@
     <maxValue xsi:type="core:UndefinedValue"/>
     <fullTextSearch>Use</fullTextSearch>
   </resources>
+  <attributes uuid="c0b161d0-c604-4f86-90cb-7f3824c00575">
+    <name>ВКМ_ПериодОтпускаНачало</name>
+    <synonym>
+      <key>ru</key>
+      <value>Начало отпуска</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+  </attributes>
+  <attributes uuid="9b7c9a26-89f7-4181-bc06-c2214c924c0e">
+    <name>ВКМ_ПериодОтпускаКонец</name>
+    <synonym>
+      <key>ru</key>
+      <value>Окончание отпуска</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+  </attributes>
   <dimensions uuid="a906485a-a60f-4270-853e-e38b3e94b673">
     <name>Сотрудник</name>
     <synonym>

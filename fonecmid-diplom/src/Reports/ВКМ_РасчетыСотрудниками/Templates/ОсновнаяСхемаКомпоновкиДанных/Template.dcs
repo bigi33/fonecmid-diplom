@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сотрудник</dataPath>
+			<field>Сотрудник</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Начислено</dataPath>
+			<field>Начислено</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Начислено</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Выплачено</dataPath>
+			<field>Выплачено</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выплачено</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДолгНачало</dataPath>
+			<field>ДолгНачало</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Долг начало</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДолгКонец</dataPath>
+			<field>ДолгКонец</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Долг конец</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сумма</dataPath>
+			<field>Сумма</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	Сотрудники.Ссылка КАК Сотрудник,
+	ЕСТЬNULL(Начисления.Начислено, 0) КАК Начислено,
+	ЕСТЬNULL(Выплаты.Выплачено, 0) КАК Выплачено,
+	ЕСТЬNULL(ДолгНачало.СуммаОстаток, 0) КАК ДолгНачало,
+	ЕСТЬNULL(ДолгКонец.СуммаОстаток, 0) КАК ДолгКонец
+ИЗ
+	Справочник.ВКМ_Сотрудники КАК Сотрудники
+	ЛЕВОЕ СОЕДИНЕНИЕ
+		(ВЫБРАТЬ
+			Начисления.Сотрудник КАК Сотрудник,
+			СУММА(Начисления.Сумма) КАК Начислено
+		ИЗ
+			(ВЫБРАТЬ
+				ОсновныеНачисления.Сотрудник КАК Сотрудник,
+				ОсновныеНачисления.Результат КАК Сумма
+			ИЗ
+				РегистрРасчета.ВКМ_ОсновныеНачисления КАК ОсновныеНачисления
+			ГДЕ
+				ОсновныеНачисления.ПериодРегистрации МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода
+			ОБЪЕДИНИТЬ ВСЕ
+			ВЫБРАТЬ
+				ДополнительныеНачисления.Сотрудник,
+				ДополнительныеНачисления.Результат
+			ИЗ
+				РегистрРасчета.ВКМ_ДополнительныеНачисления КАК ДополнительныеНачисления
+			ГДЕ
+				ДополнительныеНачисления.ПериодРегистрации МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода
+			ОБЪЕДИНИТЬ ВСЕ
+			ВЫБРАТЬ
+				Удержания.Сотрудник,
+				-Удержания.Результат
+			ИЗ
+				РегистрРасчета.ВКМ_Удержания КАК Удержания
+			ГДЕ
+				Удержания.ПериодРегистрации МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода) КАК Начисления
+		СГРУППИРОВАТЬ ПО
+			Начисления.Сотрудник) КАК Начисления
+		ПО Сотрудники.Ссылка = Начисления.Сотрудник
+	ЛЕВОЕ СОЕДИНЕНИЕ
+		(ВЫБРАТЬ
+			ВзаиморасчетыОбороты.Сотрудник КАК Сотрудник,
+			ВзаиморасчетыОбороты.СуммаРасход КАК Выплачено
+		ИЗ
+			РегистрНакопления.ВКМ_ВзаиморасчетыССотрудниками.Обороты(&amp;НачалоПериода, &amp;КонецПериода, , ) КАК ВзаиморасчетыОбороты) КАК Выплаты
+		ПО Сотрудники.Ссылка = Выплаты.Сотрудник
+	ЛЕВОЕ СОЕДИНЕНИЕ
+		РегистрНакопления.ВКМ_ВзаиморасчетыССотрудниками.Остатки(ДОБАВИТЬКДАТЕ(&amp;НачалоПериода, СЕКУНДА, -1), ) КАК ДолгНачало
+		ПО Сотрудники.Ссылка = ДолгНачало.Сотрудник
+	ЛЕВОЕ СОЕДИНЕНИЕ
+		РегистрНакопления.ВКМ_ВзаиморасчетыССотрудниками.Остатки(&amp;КонецПериода, ) КАК ДолгКонец
+		ПО Сотрудники.Ссылка = ДолгКонец.Сотрудник</query>
+	</dataSet>
+	<totalField>
+		<dataPath>Начислено</dataPath>
+		<expression>Сумма(Начислено)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Выплачено</dataPath>
+		<expression>Сумма(Выплачено)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ДолгНачало</dataPath>
+		<expression>Сумма(ДолгНачало)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ДолгКонец</dataPath>
+		<expression>Сумма(ДолгКонец)</expression>
+	</totalField>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="xs:string">Период</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="xs:string">Начало периода</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<useRestriction>false</useRestriction>
+		<expression>&amp;Период.ДатаНачала</expression>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="xs:string">Конец периода</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<useRestriction>false</useRestriction>
+		<expression>&amp;Период.ДатаОкончания</expression>
+	</parameter>
+	<defaultSettings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+		<dcsset:selection>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>Сотрудник</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>Начислено</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>Выплачено</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>ДолгНачало</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>ДолгКонец</dcsset:field>
+			</dcsset:item>
+		</dcsset:selection>
+		<dcsset:item xsi:type="dcsset:StructureItemGroup">
+			<dcsset:groupItems>
+				<dcsset:item xsi:type="dcsset:GroupItemField">
+					<dcsset:field>Сотрудник</dcsset:field>
+					<dcsset:groupType>Items</dcsset:groupType>
+					<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+				</dcsset:item>
+			</dcsset:groupItems>
+		</dcsset:item>
+	</defaultSettings>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Расчеты с сотрудниками</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Сотрудник</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Начислено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Выплачено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДолгНачало</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДолгКонец</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcsset:userSettingID>051fdb2b-2c97-4bbb-9650-9f5cb7b77ed7</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Сотрудник</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+					</dcsset:item>
+				</dcsset:groupItems>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
