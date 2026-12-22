@@ -44,10 +44,10 @@
 		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
 			Начисления.Сотрудник КАК Сотрудник,
 			СУММА(ВЫБОР
-					КОГДА Начисления.ВКМ_ПериодОтпускаНачало = ДАТАВРЕМЯ(1, 1, 1)
-						ТОГДА 0
-					ИНАЧЕ РАЗНОСТЬДАТ(Начисления.ВКМ_ПериодОтпускаНачало, Начисления.ВКМ_ПериодОтпускаКонец, ДЕНЬ) + 1
-				КОНЕЦ) КАК ДнейФактически
+				КОГДА Начисления.ВКМ_ПериодОтпускаНачало = ДАТАВРЕМЯ(1, 1, 1)
+					ТОГДА 0
+				ИНАЧЕ РАЗНОСТЬДАТ(Начисления.ВКМ_ПериодОтпускаНачало, Начисления.ВКМ_ПериодОтпускаКонец, ДЕНЬ) + 1
+			КОНЕЦ) КАК ДнейФактически
 		ИЗ
 			РегистрРасчета.ВКМ_ОсновныеНачисления КАК Начисления
 		ГДЕ
@@ -115,31 +115,14 @@
 		<useRestriction>true</useRestriction>
 		<expression>&amp;Период.ДатаОкончания</expression>
 	</parameter>
-	<defaultSettings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
-		<dcsset:selection>
-			<dcsset:item xsi:type="dcsset:SelectedItemField">
-				<dcsset:field>Сотрудник</dcsset:field>
-			</dcsset:item>
-			<dcsset:item xsi:type="dcsset:SelectedItemField">
-				<dcsset:field>ДнейПоПлану</dcsset:field>
-			</dcsset:item>
-			<dcsset:item xsi:type="dcsset:SelectedItemField">
-				<dcsset:field>ДнейФактически</dcsset:field>
-			</dcsset:item>
-		</dcsset:selection>
-		<dcsset:item xsi:type="dcsset:StructureItemGroup">
-			<dcsset:groupItems>
-				<dcsset:item xsi:type="dcsset:GroupItemField">
-					<dcsset:field>Сотрудник</dcsset:field>
-					<dcsset:groupType>Items</dcsset:groupType>
-					<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
-				</dcsset:item>
-			</dcsset:groupItems>
-		</dcsset:item>
-	</defaultSettings>
 	<settingsVariant>
-		<dcsset:name>Расход запланированных отпусков</dcsset:name>
-		<dcsset:presentation xsi:type="xs:string">Расход запланированных отпусков</dcsset:presentation>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Расход запланированных отпусков</v8:content>
+			</v8:item>
+		</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
 			<dcsset:selection>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -147,18 +130,28 @@
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>ДнейПоПлану</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дней по плану</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>ДнейФактически</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дней фактически</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
 				</dcsset:item>
 			</dcsset:selection>
 			<dcsset:dataParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>Период</dcscor:parameter>
-					<dcscor:value xsi:type="v8:StandardPeriod">
-						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisYear</v8:variant>
-					</dcscor:value>
-					<dcsset:userSettingID>dd2f9732-f907-41f5-abb4-ed4d0b35f0ab</dcsset:userSettingID>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>b51ec983-5e50-4fc9-9dc8-9982edcbce30</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
 			<dcsset:item xsi:type="dcsset:StructureItemGroup">
@@ -169,6 +162,12 @@
 						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
 					</dcsset:item>
 				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
 			</dcsset:item>
 		</dcsset:settings>
 	</settingsVariant>
