@@ -174,17 +174,6 @@
 		</right>
 	</object>
 	<object>
-		<name>AccumulationRegister.ВКМ_ВзаиморасчетыССотрудниками</name>
-		<right>
-			<name>Read</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>Update</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>AccumulationRegister.ВКМ_ВыполненныеСотрудникомРаботы</name>
 		<right>
 			<name>Read</name>
@@ -269,20 +258,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Report.ВКМ_РасчетыСотрудниками</name>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Report.ВКМ_РасходЗапланированныхОтпусков</name>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>InformationRegister.ВКМ_ГрафикОтпусков</name>
 		<right>
 			<name>Read</name>
@@ -295,6 +270,13 @@
 	</object>
 	<object>
 		<name>Report.ВКМ_ВыработкаСпециалистов</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Report.ВКМ_РасчетыССотрудниками</name>
 		<right>
 			<name>View</name>
 			<value>true</value>

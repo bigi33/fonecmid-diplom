@@ -16,7 +16,5 @@
   <content>Document.ВКМ_ГрафикОтпусков</content>
   <content>InformationRegister.ВКМ_УсловияОплатыСотрудников</content>
   <content>InformationRegister.ВКМ_ГрафикОтпусков</content>
-  <content>Report.ВКМ_РасчетыСотрудниками</content>
-  <content>Report.ВКМ_РасходЗапланированныхОтпусков</content>
   <content>Report.ВКМ_ВыработкаСпециалистов</content>
 </mdclass:Subsystem>

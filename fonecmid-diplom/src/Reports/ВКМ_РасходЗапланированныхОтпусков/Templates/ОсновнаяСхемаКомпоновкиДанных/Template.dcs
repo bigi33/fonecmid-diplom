@@ -26,32 +26,38 @@
 		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ
-	ЕСТЬNULL(План.Сотрудник, Факт.Сотрудник) КАК Сотрудник,
+	Сотрудники.Ссылка КАК Сотрудник,
 	ЕСТЬNULL(План.ДнейПоПлану, 0) КАК ДнейПоПлану,
 	ЕСТЬNULL(Факт.ДнейФактически, 0) КАК ДнейФактически
 ИЗ
-	(ВЫБРАТЬ
-		ГрафикОтпусков.Сотрудник КАК Сотрудник,
-		СУММА(ГрафикОтпусков.КоличествоДней) КАК ДнейПоПлану
-	ИЗ
-		РегистрСведений.ВКМ_ГрафикОтпусков КАК ГрафикОтпусков
-	ГДЕ
-		ГрафикОтпусков.Год = &amp;Год
-	СГРУППИРОВАТЬ ПО
-		ГрафикОтпусков.Сотрудник) КАК План
-	ПОЛНОЕ СОЕДИНЕНИЕ
-	(ВЫБРАТЬ
-		ОсновныеНачисления.Сотрудник КАК Сотрудник,
-		СУММА(РАЗНОСТЬДАТ(ОсновныеНачисления.ВКМ_ПериодОтпускаНачало, ОсновныеНачисления.ВКМ_ПериодОтпускаКонец, ДЕНЬ) + 1) КАК ДнейФактически
-	ИЗ
-		РегистрРасчета.ВКМ_ОсновныеНачисления КАК ОсновныеНачисления
-	ГДЕ
-		ОсновныеНачисления.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.ВКМ_ОсновныеНачисления.Отпускные)
-		И ГОД(ОсновныеНачисления.ВКМ_ПериодОтпускаНачало) = &amp;Год
-	СГРУППИРОВАТЬ ПО
-		ОсновныеНачисления.Сотрудник) КАК Факт
-	ПО
-		План.Сотрудник = Факт.Сотрудник</query>
+	Справочник.ВКМ_Сотрудники КАК Сотрудники
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			ГрафикОтпусков.Сотрудник КАК Сотрудник,
+			СУММА(ГрафикОтпусков.КоличествоДней) КАК ДнейПоПлану
+		ИЗ
+			РегистрСведений.ВКМ_ГрафикОтпусков КАК ГрафикОтпусков
+		ГДЕ
+			ГрафикОтпусков.ДатаНачала МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода
+		СГРУППИРОВАТЬ ПО
+			ГрафикОтпусков.Сотрудник) КАК План
+		ПО План.Сотрудник = Сотрудники.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			Начисления.Сотрудник КАК Сотрудник,
+			СУММА(ВЫБОР
+					КОГДА Начисления.ВКМ_ПериодОтпускаНачало = ДАТАВРЕМЯ(1, 1, 1)
+						ТОГДА 0
+					ИНАЧЕ РАЗНОСТЬДАТ(Начисления.ВКМ_ПериодОтпускаНачало, Начисления.ВКМ_ПериодОтпускаКонец, ДЕНЬ) + 1
+				КОНЕЦ) КАК ДнейФактически
+		ИЗ
+			РегистрРасчета.ВКМ_ОсновныеНачисления КАК Начисления
+		ГДЕ
+			Начисления.ВидРасчета = ЗНАЧЕНИЕ(ПланВидовРасчета.ВКМ_ОсновныеНачисления.Отпускные)
+			И Начисления.ВКМ_ПериодОтпускаНачало МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода
+		СГРУППИРОВАТЬ ПО
+			Начисления.Сотрудник) КАК Факт
+		ПО Факт.Сотрудник = Сотрудники.Ссылка
+ГДЕ
+	НЕ Сотрудники.ПометкаУдаления</query>
 	</dataSet>
 	<totalField>
 		<dataPath>ДнейПоПлану</dataPath>
@@ -63,29 +69,51 @@
 	</totalField>
 	<parameter>
 		<name>Период</name>
-		<title xsi:type="xs:string">Период</title>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
 		<valueType>
 			<v8:Type>v8:StandardPeriod</v8:Type>
 		</valueType>
-		<value xsi:type="v8:StandardPeriod">
-			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
-		</value>
+		<value xsi:nil="true"/>
 		<useRestriction>false</useRestriction>
 	</parameter>
 	<parameter>
-		<name>Год</name>
-		<title xsi:type="xs:string">Год</title>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
 		<valueType>
-			<v8:Type>xs:decimal</v8:Type>
-			<v8:NumberQualifiers>
-				<v8:Digits>4</v8:Digits>
-				<v8:FractionDigits>0</v8:FractionDigits>
-				<v8:AllowedSign>Any</v8:AllowedSign>
-			</v8:NumberQualifiers>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
 		</valueType>
-		<value xsi:type="xs:decimal">0</value>
-		<useRestriction>false</useRestriction>
-		<expression>ГОД(&amp;Период.ДатаНачала)</expression>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;Период.ДатаНачала</expression>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;Период.ДатаОкончания</expression>
 	</parameter>
 	<defaultSettings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
 		<dcsset:selection>
@@ -110,7 +138,7 @@
 		</dcsset:item>
 	</defaultSettings>
 	<settingsVariant>
-		<dcsset:name>Основной</dcsset:name>
+		<dcsset:name>Расход запланированных отпусков</dcsset:name>
 		<dcsset:presentation xsi:type="xs:string">Расход запланированных отпусков</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
 			<dcsset:selection>
@@ -128,10 +156,9 @@
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>Период</dcscor:parameter>
 					<dcscor:value xsi:type="v8:StandardPeriod">
-						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
-						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
-						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisYear</v8:variant>
 					</dcscor:value>
+					<dcsset:userSettingID>dd2f9732-f907-41f5-abb4-ed4d0b35f0ab</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
 			<dcsset:item xsi:type="dcsset:StructureItemGroup">
