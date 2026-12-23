@@ -150,7 +150,9 @@
 			<dcsset:dataParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>Период</dcscor:parameter>
-					<dcscor:value xsi:nil="true"/>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisYear</v8:variant>
+					</dcscor:value>
 					<dcsset:userSettingID>b51ec983-5e50-4fc9-9dc8-9982edcbce30</dcsset:userSettingID>
 				</dcscor:item>
 			</dcsset:dataParameters>
