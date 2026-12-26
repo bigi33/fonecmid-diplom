@@ -8,7 +8,7 @@
   <includeHelpInContents>true</includeHelpInContents>
   <includeInCommandInterface>true</includeInCommandInterface>
   <picture xsi:type="core:PictureRef">
-    <picture>CommonPicture.КонтактнаяИнформация</picture>
+    <picture>CommonPicture.ИконкаНетология</picture>
   </picture>
   <content>Catalog.ВКМ_Сотрудники</content>
   <content>Document.ВКМ_ОбслуживаниеКлиента</content>
