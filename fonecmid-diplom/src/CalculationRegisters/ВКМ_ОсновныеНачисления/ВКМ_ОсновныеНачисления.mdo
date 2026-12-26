@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CalculationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0dd739bd-d3d0-4acf-ba07-fa6461937757">
+  <producedTypes>
+    <selectionType typeId="56aaedf6-aacd-425f-8fc0-49d8446d881b" valueTypeId="d5e2fb46-dc37-4fcb-ba36-8408f8de3c7b"/>
+    <listType typeId="bffc171c-f3a2-4e74-9003-d1b8b06cfb5f" valueTypeId="58ae4e08-6226-4d6f-b7a4-142f842b4bbf"/>
+    <managerType typeId="72288e46-a961-4de3-bc9c-282b933d46af" valueTypeId="12cc61df-c5c1-49ed-82e6-56ed2af24776"/>
+    <recordSetType typeId="cea89030-a896-4016-8cd9-3959eae6ef11" valueTypeId="589c5ca3-8cf9-4819-a3f8-4f4698b5da8f"/>
+    <recordKeyType typeId="a4618eda-7d3b-4fd8-8002-71862ae14e7d" valueTypeId="6cff82d2-a794-4285-8de4-ce55be12245c"/>
+    <recordType typeId="19eeeeb0-c13b-4b4e-b111-56672a6961bb" valueTypeId="2fe29fc3-7964-4c2e-a751-6150cb6280ad"/>
+    <recalcsType typeId="0596def0-963b-4290-a7c8-7f2c3b44872f" valueTypeId="6bde7e68-b142-4ab6-8633-2fb38ed605c6"/>
+  </producedTypes>
+  <name>ВКМ_ОсновныеНачисления</name>
+  <synonym>
+    <key>ru</key>
+    <value>Основные начисления (ВКМ)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <periodicity>Month</periodicity>
+  <chartOfCalculationTypes>ChartOfCalculationTypes.ВКМ_ОсновныеНачисления</chartOfCalculationTypes>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <resources uuid="50f1603c-683e-4ec3-a651-bb09408ad103">
+    <name>Результат</name>
+    <synonym>
+      <key>ru</key>
+      <value>Результат</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>2</scale>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+  </resources>
+  <attributes uuid="c0b161d0-c604-4f86-90cb-7f3824c00575">
+    <name>ВКМ_ПериодОтпускаНачало</name>
+    <synonym>
+      <key>ru</key>
+      <value>Начало отпуска</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+  </attributes>
+  <attributes uuid="9b7c9a26-89f7-4181-bc06-c2214c924c0e">
+    <name>ВКМ_ПериодОтпускаКонец</name>
+    <synonym>
+      <key>ru</key>
+      <value>Окончание отпуска</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+  </attributes>
+  <dimensions uuid="a906485a-a60f-4270-853e-e38b3e94b673">
+    <name>Сотрудник</name>
+    <synonym>
+      <key>ru</key>
+      <value>Сотрудник</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.ВКМ_Сотрудники</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+  </dimensions>
+</mdclass:CalculationRegister>

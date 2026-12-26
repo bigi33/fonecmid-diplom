@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c1305e42-f5ca-49f5-9301-62fd210fba33">
+  <producedTypes>
+    <selectionType typeId="3a003165-b3c0-4423-b78f-e475548c6ee1" valueTypeId="5a2fa075-53ea-4cbd-955e-0f82deb791ee"/>
+    <listType typeId="a0ab2923-c04c-468a-8c26-d56943335983" valueTypeId="0cd5333e-118d-40f7-b681-1e124d706982"/>
+    <managerType typeId="5adfbd24-70ed-459d-a94a-5f107166272d" valueTypeId="b6276bca-583b-4adb-bc1a-8b4d60df11e6"/>
+    <recordSetType typeId="8264ae35-f218-47d0-88bf-74c9a8d46168" valueTypeId="afca978b-218e-4f2f-8f3c-0d50584ab3c3"/>
+    <recordKeyType typeId="d7afd300-bdc7-459a-8c1d-f52b32453695" valueTypeId="239434a8-6ba8-47e0-ba07-253445fbb2f8"/>
+    <recordType typeId="a9541ab2-a11b-430a-af8c-be0fbb484965" valueTypeId="4ef4d5ba-de6d-4dd6-881c-9866964bc7e6"/>
+    <recordManagerType typeId="94cece89-18d9-481a-a7ae-707626186949" valueTypeId="0332389f-08cf-495b-ad87-d856e1c0f8ec"/>
+  </producedTypes>
+  <name>ВКМ_ГрафикОтпусков</name>
+  <synonym>
+    <key>ru</key>
+    <value>График отпусков</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Запись графика отпусков</value>
+  </recordPresentation>
+  <listPresentation>
+    <key>ru</key>
+    <value>График отпусков</value>
+  </listPresentation>
+  <resources uuid="7d543936-351a-443b-82be-fdc491d704d5">
+    <name>ДатаОкончания</name>
+    <type>
+      <types>Date</types>
+      <dateQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="d36a782e-d5df-4d53-aca8-fde4e86f229e">
+    <name>КоличествоДней</name>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>3</precision>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <attributes uuid="e11388c2-2853-4698-bad9-d66bf0367055">
+    <name>ДокументОснование</name>
+    <type>
+      <types>DocumentRef.ВКМ_ГрафикОтпусков</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </attributes>
+  <dimensions uuid="f719360c-a31b-419b-a09c-34fff8ab1398">
+    <name>Сотрудник</name>
+    <type>
+      <types>CatalogRef.ВКМ_Сотрудники</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+  <dimensions uuid="98654b07-9f77-4d4e-a5d2-179445df9d69">
+    <name>Год</name>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>4</precision>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+  <dimensions uuid="ded48bfe-794a-4800-ae84-f70ca2cb42df">
+    <name>ДатаНачала</name>
+    <type>
+      <types>Date</types>
+      <dateQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+</mdclass:InformationRegister>

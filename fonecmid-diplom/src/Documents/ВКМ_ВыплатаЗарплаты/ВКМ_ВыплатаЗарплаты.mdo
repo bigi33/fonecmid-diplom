@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Document xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c8bc652c-73b1-41af-bd66-50b3fa5f0216">
+  <producedTypes>
+    <objectType typeId="8fce4bc4-ab45-48cb-aeaf-63e7213078e8" valueTypeId="99292c64-b473-4696-b091-72e4192d9fef"/>
+    <refType typeId="85c7db3c-7615-4638-b193-50c90bae7ece" valueTypeId="dfc92f64-6fba-4614-bccd-9760eb1f0eff"/>
+    <selectionType typeId="690b3457-1541-4deb-888e-2f66d608ddc2" valueTypeId="646a3851-2392-41cb-8570-16c7c466a779"/>
+    <listType typeId="015a79a1-402a-4634-9370-58a8d988d1b5" valueTypeId="8e929c5c-e4cb-4126-bed4-951bc0855b18"/>
+    <managerType typeId="31f19f0f-0e78-4f5c-a0fa-a17ac5a3213d" valueTypeId="e011796f-f8b3-4913-8798-d17fa48b8ee1"/>
+  </producedTypes>
+  <name>ВКМ_ВыплатаЗарплаты</name>
+  <synonym>
+    <key>ru</key>
+    <value>Выплата зарплаты</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <objectPresentation>
+    <key>ru</key>
+    <value>Выплата зарплаты</value>
+  </objectPresentation>
+  <listPresentation>
+    <key>ru</key>
+    <value>Выплаты зарплаты</value>
+  </listPresentation>
+  <numberType>String</numberType>
+  <numberLength>9</numberLength>
+  <numberAllowedLength>Variable</numberAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultObjectForm>Document.ВКМ_ВыплатаЗарплаты.Form.ФормаДокумента</defaultObjectForm>
+  <registerRecords>AccumulationRegister.ВКМ_ВзаиморасчетыССотрудниками</registerRecords>
+  <postInPrivilegedMode>true</postInPrivilegedMode>
+  <unpostInPrivilegedMode>true</unpostInPrivilegedMode>
+  <forms uuid="20b70531-8ff1-4049-97be-a4cc9b17971e">
+    <name>ФормаДокумента</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма документа</value>
+    </synonym>
+  </forms>
+  <tabularSections uuid="a6dddf32-ec81-4bf6-934e-3384ae459511">
+    <producedTypes>
+      <objectType typeId="c6af1251-4fa8-4e75-b7eb-f53050961703" valueTypeId="7f84a82f-d3b7-4a64-9747-c1e1062f2060"/>
+      <rowType typeId="f4dfac94-9131-4815-9bf6-223e5896ffc8" valueTypeId="f772ed3d-8e26-4820-a776-0d0b72b8363f"/>
+    </producedTypes>
+    <name>Выплаты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Выплаты</value>
+    </synonym>
+    <attributes uuid="62212218-4cfd-491a-909c-163e800fb862">
+      <name>Сотрудник</name>
+      <synonym>
+        <key>ru</key>
+        <value>Сотрудник</value>
+      </synonym>
+      <type>
+        <types>CatalogRef.ВКМ_Сотрудники</types>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+    <attributes uuid="e79b3d4e-1715-441a-9dea-fd24a88de636">
+      <name>Сумма</name>
+      <synonym>
+        <key>ru</key>
+        <value>Сумма</value>
+      </synonym>
+      <type>
+        <types>Number</types>
+        <numberQualifiers>
+          <precision>15</precision>
+          <scale>2</scale>
+        </numberQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <dataHistory>Use</dataHistory>
+      <fullTextSearch>Use</fullTextSearch>
+    </attributes>
+  </tabularSections>
+</mdclass:Document>

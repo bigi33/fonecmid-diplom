@@ -1,2 +1,20 @@
+# EDT
 fonecmid-diplom/src/Configuration/Configuration.distr
-fonecmid-diplom/src/Configuration/Configuration.distr
+
+# Vanessa Automation — внешний инструмент, в репозиторий не входит
+tools/
+
+# Служебные файлы
+*.log
+vanessa-log.txt
+
+# Артефакты прогонов автотестов
+features/*.zip
+features/*.pdf
+
+# Локальные настройки ассистента
+.workmate/
+
+# Выгрузки и расширения
+*.dt
+*.cfe
